@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yash | W3Schools Fully Interactive Tutorial & IDE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* OFFICIAL W3SCHOOLS DESIGN SYSTEM */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+        body { background-color: #ffffff; color: #282a35; }
+
+        /* Top Black Bar */
+        .w3-topnav {
+            background-color: #282a35;
+            color: white;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 18px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .w3-topnav .logo-text { font-weight: 700; font-size: 24px; letter-spacing: 1px; color: #fff; }
+        .w3-topnav .logo-text span { color: #059862; }
+        .w3-btn-link {
+            background-color: #04AA6D;
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .w3-btn-link:hover { background-color: #059862; }
+
+        /* Layout Grid */
+        .w3-main-layout { display: grid; grid-template-columns: 1fr; }
+        @media (min-width: 992px) { .w3-main-layout { grid-template-columns: 240px 1fr; } }
+
+        /* Left Side Navigation Links */
+        .w3-sidebar { background-color: #e7e9eb; padding: 20px 0; height: auto; }
+        @media (min-width: 992px) { .w3-sidebar { min-height: calc(100vh - 55px); position: sticky; top: 55px; } }
+        
+        .w3-sidebar h3 { font-size: 13px; text-transform: uppercase; color: #555; padding: 10px 20px 5px 20px; letter-spacing: 1px; }
+        .w3-sidebar button {
+            background: none; border: none; color: #282a35; text-align: left;
+            padding: 8px 20px; font-size: 15px; display: block; width: 100%; cursor: pointer; outline: none;
+        }
+        .w3-sidebar button:hover, .w3-sidebar button.active { background-color: #ccc; font-weight: 500; }
+
+        /* Right Content Wrapper */
+        .w3-content { padding: 30px 40px; background-color: #fff; }
+        .w3-heading { font-size: 40px; font-weight: 400; margin-bottom: 10px; }
+        .w3-subheading { font-size: 16px; color: #555; margin-bottom: 25px; line-height: 1.6; }
+
+        /* Dynamic W3 Editor Block */
+        .w3-example-box { background-color: #e7e9eb; border-radius: 5px; padding: 16px; margin-bottom: 30px; }
+        .w3-example-box h3 { font-size: 20px; font-weight: 400; margin-bottom: 12px; }
+        .w3-ide-container { background-color: #1e1e1e; border-radius: 4px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .w3-ide-bar { background-color: #333; padding: 8px 15px; display: flex; justify-content: space-between; align-items: center; }
+        .w3-ide-bar span { color: #aaa; font-size: 12px; font-weight: bold; }
+        
+        .btn-group { display: flex; gap: 8px; }
+        .w3-run-btn { background-color: #04AA6D; color: white; border: none; padding: 6px 18px; font-size: 14px; font-weight: bold; border-radius: 5px; cursor: pointer; }
+        .w3-run-btn:hover { background-color: #059862; }
+        .w3-clear-btn { background-color: #555; color: white; border: none; padding: 6px 12px; font-size: 13px; border-radius: 5px; cursor: pointer; }
+        .w3-clear-btn:hover { background-color: #444; }
+
+        .w3-ide-body { display: flex; flex-direction: column; height: 500px; }
+        @media (min-width: 768px) { .w3-ide-body { flex-direction: row; } }
+
+        .w3-editor-pane { flex: 1; display: flex; flex-direction: column; padding: 10px; background: #1e1e1e; }
+        .w3-editor-pane label { color: #858585; font-size: 11px; font-weight: bold; margin-bottom: 3px; text-transform: uppercase; }
+        .w3-editor-pane textarea {
+            width: 100%; flex: 1; background: #151515; color: #d4d4d4; border: 1px solid #3c3c3c;
+            padding: 10px; font-family: 'Consolas', 'Courier New', monospace; font-size: 14px; outline: none; resize: none; margin-bottom: 10px;
+        }
+        .w3-editor-pane textarea:focus { border-color: #04AA6D; }
+
+        .w3-output-pane { flex: 1; background: white; display: flex; flex-direction: column; border-top: 2px solid #333; }
+        @media (min-width: 768px) { .w3-output-pane { border-top: none; border-left: 2px solid #333; } }
+        .w3-output-title { background: #f1f1f1; padding: 6px 15px; font-size: 12px; font-weight: bold; color: #666; border-bottom: 1px solid #ddd; }
+        #w3-iframe { width: 100%; flex: 1; border: none; background: #ffffff; }
+
+        /* Info Grid Footer Style */
+        .w3-row-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 40px; }
+        .w3-card-item { background-color: #282a35; color: white; padding: 25px 20px; text-align: center; border-radius: 5px; }
+        .w3-card-item h4 { font-size: 22px; margin-bottom: 8px; }
+        .w3-card-item p { font-size: 13px; color: #ddd; }
+        .w3-card-yellow { background-color: #FFF4A3; color: #000; } .w3-card-yellow p { color: #333; }
+        .w3-card-blue { background-color: #96D4D4; color: #000; } .w3-card-blue p { color: #333; }
+        .w3-card-pink { background-color: #FFC0C7; color: #000; } .w3-card-pink p { color: #333; }
+
+        footer { text-align: center; padding: 25px; background: #282a35; color: white; font-size: 14px; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <!-- W3 TOP NAV BAR -->
+    <div class="w3-topnav">
+        <div class="logo-text">W3<span>schools</span></div>
+        <a href="https://www.w3schools.com" target="_blank" class="w3-btn-link">
+            <i class="fa-solid fa-graduation-cap"></i> Visit Official W3Schools
+        </a>
+    </div>
+
+    <!-- MAIN BODY GRID -->
+    <div class="w3-main-layout">
+        
+        <!-- SIDEBAR WITH INTERACTIVE BUTTONS -->
+        <div class="w3-sidebar">
+            <h3>HTML Tutorial</h3>
+            <button onclick="loadTopic('html_intro', this)" class="active">HTML Introduction</button>
+            <button onclick="loadTopic('html_editors', this)">HTML Editors</button>
+            <button onclick="loadTopic('html_basic', this)">HTML Basic</button>
+            
+            <h3>CSS Tutorial</h3>
+            <button onclick="loadTopic('css_intro', this)">CSS Introduction</button>
+            <button onclick="loadTopic('css_syntax', this)">CSS Syntax</button>
+            
+            <h3>JavaScript</h3>
+            <button onclick="loadTopic('js_intro', this)">JS Introduction</button>
+            <button onclick="loadTopic('js_statement', this)">JS Statements</button>
+        </div>
+
+        <!-- MAIN CONTENT AREA -->
+        <div class="w3-content">
+            <!-- Dynamic Heading and Paragraph -->
+            <h1 class="w3-heading" id="topic-title">HTML Introduction</h1>
+            <p class="w3-subheading" id="topic-desc">HTML is the standard markup language for creating Web pages. It describes the structure of a Web page web-wide.</p>
+
+            <!-- EDITOR WORKSPACE -->
+            <div class="w3-example-box">
+                <h3 id="example-title">HTML Introduction Example:</h3>
+                
+                <div class="w3-ide-container">
+                    <div class="w3-ide-bar">
+                        <span>Type '!' inside HTML window to trigger quick boilerplate reset</span>
+                        <div class="btn-group">
+                            <button class="w3-clear-btn" onclick="clearEditor()">Clear</button>
+                            <button class="w3-run-btn" onclick="executeLayoutCode()">Run Code ❯</button>
+                        </div>
+                    </div>
+
+                    <div class="w3-ide-body">
+                        <!-- Code Inputs -->
+                        <div class="w3-editor-pane">
+                            <label>HTML Source Editor</label>
+                            <textarea id="w3-html" oninput="checkEmmetShortcut(this)" placeholder="Code here..."></textarea>
+                            
+                            <label>CSS Styling</label>
+                            <textarea id="w3-css" placeholder="/* CSS Content */"></textarea>
+                            
+                            <label>JavaScript Logic</label>
+                            <textarea id="w3-js" placeholder="// JS Content"></textarea>
+                        </div>
+                        
+                        <!-- Output Screen -->
+                        <div class="w3-output-pane">
+                            <div class="w3-output-title">Result Window:</div>
+                            <iframe id="w3-iframe"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PERMANENT COMPLEMENTARY LANGUAGE INFO -->
+            <h2 style="font-weight: 400; margin-top: 40px; border-bottom: 1px solid #ddd; padding-bottom: 10px;">Back-End Ecosystem Reference</h2>
+            <div class="w3-row-cards">
+                <div class="w3-card-item w3-card-yellow">
+                    <h4>Python</h4>
+                    <p>High-level automation syntax used extensively for data-science calculations and server integrations.</p>
+                </div>
+                <div class="w3-card-item w3-card-blue">
+                    <h4>Java</h4>
+                    <p>Object-oriented standard platform constructed for heavy middleware system performance engines.</p>
+                </div>
+                <div class="w3-card-item w3-card-pink">
+                    <h4>C++ / C#</h4>
+                    <p>Machine-optimized memory languages engineered for graphics processing kernels and console gaming blocks.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>W3Schools Full Interactive Sandbox Template • Designed for Native Performance</p>
+    </footer>
+
+    <!-- INTERACTIVE DATA STORE & ROUTING LOGIC -->
+    <script>
+        // Database for all specific topics requested
+        const topicDatabase = {
+            html_intro: {
+                title: "HTML Introduction",
+                desc: "HTML stands for HyperText Markup Language. It is the core skeleton of every website, organizing elements like text, links, headings, and multimedia files.",
+                html: "<h1>Welcome to HTML</h1>\n<p>HTML specifies to the web browser how to display structural contents cleanly.</p>",
+                css: "h1 { color: #04AA6D; font-family: Arial; }\np { color: #333; font-style: italic; }",
+                js: "// No JS needed for basic intro"
+            },
+            html_editors: {
+                title: "HTML Editors",
+                desc: "Websites can be written using native simple text editors like Notepad or advanced Integrated Environments (IDEs) like VS Code, Notepad++, and Sublime Text.",
+                html: "<h2>Testing Text Editors</h2>\n<p>You can write clean code anywhere, even directly inside this browser-based terminal system!</p>",
+                css: "h2 { border-left: 5px solid #2196F3; padding-left: 10px; color: #2196F3; }",
+                js: "console.log('Editor terminal module fully initiated.');"
+            },
+            html_basic: {
+                title: "HTML Basic",
+                desc: "All HTML documents must start with a document type declaration: &lt;!DOCTYPE html&gt;. The visible part of the document is between the &lt;body&gt; tags.",
+                html: "<!DOCTYPE html>\n<html>\n<body>\n  <h3>This is a basic Heading</h3>\n  <p>This is a basic paragraphs segment block.</p>\n  <a href='https://www.w3schools.com'>This is an outbound link tag</a>\n</body>\n</html>",
+                css: "a { color: red; font-weight: bold; }",
+                js: ""
+            },
+            css_intro: {
+                title: "CSS Introduction",
+                desc: "CSS (Cascading Style Sheets) saves a massive amount of visual tracking labor. It controls the complete presentation layout configurations of multiple webpages simultaneously.",
+                html: "<div class='w3-card'>\n  <h3>CSS Transformation</h3>\n  <p>This entire container component layout is configured explicitly via external responsive CSS properties.</p>\n</div>",
+                css: ".w3-card {\n  background: #96D4D4;\n  padding: 20px;\n  border-radius: 8px;\n  box-shadow: 0 4px 8px rgba(0,0,0,0.1);\n}",
+                js: ""
+            },
+            css_syntax: {
+                title: "CSS Syntax",
+                desc: "A CSS rule-set consists of a precise selector target node and a declarative execution block. The declaration defines properties and specific assigned values.",
+                html: "<p id='syntax-target'>Look closely at my custom colors, fonts, and borders!</p>",
+                css: "#syntax-target {\n  color: #ff007f;\n  font-size: 20px;\n  font-weight: bold;\n  border: 2px dashed black;\n  padding: 10px;\n}",
+                js: ""
+            },
+            js_intro: {
+                title: "JavaScript Introduction",
+                desc: "JavaScript is the powerful script core capable of executing complex logical algorithms. It can change HTML attribute values, alter CSS properties, and inject dynamic operational vectors dynamically.",
+                html: "<h2>JavaScript Activation Engine</h2>\n<p id='js-demo'>JavaScript is currently resting. Trigger the toggle mechanism below.</p>\n<button onclick='igniteEngine()'>Change Content</button>",
+                css: "button {\n  padding: 10px 20px;\n  background: #282a35;\n  color: white;\n  border: none;\n  cursor: pointer;\n  border-radius: 4px;\n}",
+                js: "function igniteEngine() {\n  document.getElementById('js-demo').innerHTML = '💥 Boom! JavaScript successfully injected new DOM string parameters!';\n  document.getElementById('js-demo').style.color = '#04AA6D';\n}"
+            },
+            js_statement: {
+                title: "JS Statements",
+                desc: "JavaScript programs are composed of a sequence of executable operational statements. Statements are typically separated cleanly utilizing semi-colons (;).",
+                html: "<h2>Statement Calculator</h2>\n<p>Computing explicit variables X, Y, and Z configurations via ordered JS operations:</p>\n<h3 id='calc-result' style='color: blue;'>Awaiting math processing...</h3>",
+                css: "h2 { color: #555; }",
+                js: "let x = 15;\nlet y = 35;\nlet z = x + y;\n\n// Updating UI via calculated results statements\ndocument.getElementById('calc-result').innerHTML = 'Result of Variable Z: ' + z;"
+            }
+        };
+
+        const htmlField = document.getElementById('w3-html');
+        const cssField = document.getElementById('w3-css');
+        const jsField = document.getElementById('w3-js');
+
+        // Master function to route and swap data based on user clicks
+        function loadTopic(key, element) {
+            // Remove active states from all sidebar options
+            const buttons = document.querySelectorAll('.w3-sidebar button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Highlight chosen item
+            element.classList.add('active');
+
+            // Swap values out of memory object
+            const data = topicDatabase[key];
+            document.getElementById('topic-title').innerText = data.title;
+            document.getElementById('topic-desc').innerText = data.desc;
+            document.getElementById('example-title').innerText = data.title + " Example:";
+
+            htmlField.value = data.html;
+            cssField.value = data.css;
+            jsField.value = data.js;
+
+            // Instantly project code into output window
+            executeLayoutCode();
+        }
+
+        function clearEditor() {
+            htmlField.value = "";
+            cssField.value = "";
+            jsField.value = "";
+            executeLayoutCode();
+        }
+
+        // Emmet fallback template logic
+        const boilerplate = `<!DOCTYPE html>\n<html>\n<head>\n<style>\n  body { font-family: sans-serif; text-align: center; }\n</style>\n</head>\n<body>\n  <h1>Custom Setup Ready</h1>\n</body>\n</html>`;
+        
+        function checkEmmetShortcut(sourceElement) {
+            if (sourceElement.value === "!") {
+                htmlField.value = boilerplate;
+                cssField.value = "";
+                jsField.value = "";
+                executeLayoutCode();
+            }
+        }
+
+        // Output parsing logic
+        function executeLayoutCode() {
+            const rawHtml = htmlField.value;
+            const rawCss = "<style>" + cssField.value + "</style>";
+            const rawJs = "<script>" + jsField.value + "<\/script>";
+            
+            const renderTarget = document.getElementById('w3-iframe').contentWindow.document;
+
+            renderTarget.open();
+            renderTarget.write(rawHtml + rawCss + rawJs);
+            renderTarget.close();
+        }
+
+        // Setup base states on startup
+        window.onload = () => {
+            // Unpack HTML Intro code block straight out of data structure array
+            htmlField.value = topicDatabase.html_intro.html;
+            cssField.value = topicDatabase.html_intro.css;
+            jsField.value = topicDatabase.html_intro.js;
+            executeLayoutCode();
+        };
+    </script>
+</body>
+</html>
